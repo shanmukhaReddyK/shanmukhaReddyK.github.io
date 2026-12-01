@@ -68,6 +68,11 @@ analytics:
     tracking_id: your-google-tracking-id
 
 
+### Gallery ###
+gallery:
+  enabled: false                                        # Set true to show the album on the home page (items go in _data/gallery.yml)
+
+
 ### Buy me a coffee ###
 # See https://www.buymeacoffee.com/
 buymeacoffee:
