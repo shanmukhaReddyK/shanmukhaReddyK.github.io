@@ -175,7 +175,7 @@ hr.bg-light               { background-color: var(--border) !important; }
     color: var(--muted) !important;
   }
 
-  .input-group:focus-within .input-group-text {
+  #search-input:focus + .input-group-append .input-group-text {
     border-color: var(--primary) !important;
     color: var(--primary) !important;
   }
