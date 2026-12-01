@@ -1,0 +1,12 @@
+# Album shown on the home page, below the profile picture (in this order).
+# Drop files into assets/gallery/ and list them here.
+#
+# src     : image, GIF or video (.mp4 / .webm)
+# caption : optional, shown in the full-screen view
+# poster  : optional thumbnail image for videos
+
+- src     : /assets/project_assets/gameengine.png
+  caption : Game engine
+
+- src     : /assets/project_assets/brokenOath.png
+  caption : Broken Oath

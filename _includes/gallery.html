@@ -1,0 +1,100 @@
+{%- assign gallery = site.data.gallery -%}
+{%- if gallery and gallery.size > 0 -%}
+<section class="gallery">
+  <h6 class="gallery-label">Gallery</h6>
+
+  <div class="gallery-grid">
+    {%- for item in gallery -%}
+    {%- assign ext = item.src | split: '.' | last | downcase -%}
+    {%- assign src = item.src | relative_url -%}
+    {%- if ext == 'mp4' or ext == 'webm' -%}
+      {%- assign type = 'video' -%}
+    {%- else -%}
+      {%- assign type = 'image' -%}
+    {%- endif %}
+    <button type="button" class="gallery-item" data-src="{{ src }}" data-type="{{ type }}" data-caption="{{ item.caption | escape }}" aria-label="{{ item.caption | default: 'Open media' | escape }}">
+      {%- if type == 'video' %}
+      <video src="{{ src }}#t=0.1" {%- if item.poster %} poster="{{ item.poster | relative_url }}" {%- endif %} muted playsinline preload="metadata"></video>
+      <span class="gallery-play"><i class="fas fa-play"></i></span>
+      {%- else %}
+      <img src="{{ src }}" alt="{{ item.caption | escape }}" loading="lazy">
+      {%- endif %}
+    </button>
+    {%- endfor %}
+  </div>
+</section>
+
+<dialog id="gallery-lightbox" class="gallery-lightbox">
+  <button type="button" class="lb-close" aria-label="Close"><i class="fas fa-times"></i></button>
+  {%- if gallery.size > 1 %}
+  <button type="button" class="lb-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+  <button type="button" class="lb-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+  {%- endif %}
+  <figure>
+    <div class="lb-media"></div>
+    <figcaption class="lb-caption"></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  (function () {
+    var tiles   = document.querySelectorAll(".gallery-item");
+    var box     = document.getElementById("gallery-lightbox");
+    var media   = box.querySelector(".lb-media");
+    var caption = box.querySelector(".lb-caption");
+    var current = 0;
+
+    function show(i) {
+      current = (i + tiles.length) % tiles.length;
+      var item = tiles[current].dataset;
+      var el;
+
+      if (item.type === "video") {
+        el = document.createElement("video");
+        el.controls = true;
+        el.autoplay = true;
+        el.playsInline = true;
+      } else {
+        el = document.createElement("img");
+        el.alt = item.caption;
+      }
+      el.src = item.src;
+
+      media.replaceChildren(el);
+      caption.textContent = item.caption;
+      caption.hidden = !item.caption;
+    }
+
+    function on(selector, handler) {
+      var el = box.querySelector(selector);
+      if (el) el.addEventListener("click", handler);
+    }
+
+    tiles.forEach(function (tile, i) {
+      tile.addEventListener("click", function () {
+        show(i);
+        box.showModal();
+      });
+    });
+
+    on(".lb-prev",  function () { show(current - 1); });
+    on(".lb-next",  function () { show(current + 1); });
+    on(".lb-close", function () { box.close(); });
+
+    // Clicking the empty area around the media closes the viewer
+    box.addEventListener("click", function (e) {
+      if (e.target === box) box.close();
+    });
+
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft")  show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+
+    // Drop the media so videos stop playing
+    box.addEventListener("close", function () {
+      media.replaceChildren();
+    });
+  })();
+</script>
+{%- endif -%}
