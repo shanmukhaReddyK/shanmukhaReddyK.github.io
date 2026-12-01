@@ -209,39 +209,20 @@ hr.bg-light               { background-color: var(--border) !important; }
 }
 
 .post-link {
-  position: relative;
   display: block;
   padding: 1.5rem 1.75rem;
-  overflow: hidden;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   color: var(--text);
   text-decoration: none !important;
-  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-
-  /* Cyan bar that slides in on the left edge */
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 3px;
-    background: var(--primary);
-    transform: scaleY(0);
-    transition: transform 0.25s;
-  }
+  transition: border-color 0.2s;
 
   &:hover {
     color: var(--text);
-    border-color: rgba(35, 213, 213, 0.45);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px -18px rgba(0, 255, 255, 0.35);
+    border-color: var(--primary);
 
-    &::before          { transform: scaleY(1); }
-    .post-title        { color: var(--primary); }
-    .post-read i       { transform: translateX(4px); }
+    .post-title { color: var(--primary); }
   }
 }
 
@@ -268,7 +249,7 @@ hr.bg-light               { background-color: var(--border) !important; }
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.35;
-  transition: color 0.25s;
+  transition: color 0.2s;
 }
 
 .post-excerpt {
@@ -285,7 +266,6 @@ hr.bg-light               { background-color: var(--border) !important; }
   i {
     margin-left: 0.25rem;
     font-size: 0.75rem;
-    transition: transform 0.25s;
   }
 }
 
@@ -394,11 +374,13 @@ hr.bg-light               { background-color: var(--border) !important; }
   flex-direction: column !important;
   width: 100% !important;
   height: 100% !important;   /* fill grid cell */
-  transition: transform 400ms, border-color 0.25s, box-shadow 0.25s;
+  transition: border-color 0.2s;
 
+  /* Drop the theme's lift + shadow; just highlight the border */
   &:hover {
-    border-color: rgba(35, 213, 213, 0.45);
-    box-shadow: 0 16px 40px -20px rgba(0, 255, 255, 0.35);
+    transform: none;
+    box-shadow: none;
+    border-color: var(--primary);
   }
 }
 
