@@ -173,6 +173,7 @@ hr.bg-light               { background-color: var(--border) !important; }
     border-left: 0 !important;
     border-radius: 0 10px 10px 0 !important;
     color: var(--muted) !important;
+    transition: border-color 0.15s ease-in-out, color 0.15s ease-in-out; /* match the input's Bootstrap transition */
   }
 
   #search-input:focus + .input-group-append .input-group-text {
